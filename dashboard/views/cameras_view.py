@@ -39,23 +39,23 @@ class CamerasView(QWidget):
         self.left_panel = QFrame()
         self.left_panel.setFixedWidth(350)
         self.left_panel.setStyleSheet("""
-            QFrame { background-color: #1a1a1a; border-radius: 12px; padding: 10px; }
-            QLabel { color: #aaa; font-weight: bold; margin-bottom: 5px; }
-            QLineEdit { background-color: #2a2a2a; color: #fff; padding: 8px; border-radius: 5px; margin-bottom: 10px; border: 1px solid #333; }
-            QPushButton { background-color: #333; color: #fff; font-weight: bold; border-radius: 5px; padding: 8px; border: none; }
-            QPushButton:hover { background-color: #444; }
-            QPushButton#ActionBtn { background-color: #00cc88; color: #fff; }
-            QPushButton#DeleteBtn { background-color: #cc0033; color: #fff; }
-            QListWidget { background-color: #222; color: #e0e0e0; border: none; border-radius: 5px; }
-            QListWidget::item { padding: 10px; border-bottom: 1px solid #333; }
-            QListWidget::item:selected { background-color: #333; color: #00ff88; }
+            QFrame { background-color: #f7f9fa; border: 1px solid #ddd; border-radius: 4px; padding: 10px; }
+            QLabel { color: #003366; font-weight: bold; margin-bottom: 5px; }
+            QLineEdit { background-color: #fff; color: #333; padding: 8px; border-radius: 4px; margin-bottom: 10px; border: 1px solid #ccc; }
+            QPushButton { background-color: #0072bc; color: #fff; font-weight: bold; border-radius: 4px; padding: 8px; border: none; }
+            QPushButton:hover { background-color: #005691; }
+            QPushButton#ActionBtn { background-color: #f7941d; color: #fff; }
+            QPushButton#DeleteBtn { background-color: #d9534f; color: #fff; }
+            QListWidget { background-color: #fff; color: #333; border: 1px solid #ccc; border-radius: 4px; }
+            QListWidget::item { padding: 10px; border-bottom: 1px solid #eee; }
+            QListWidget::item:selected { background-color: #e7f3ff; color: #0072bc; font-weight: bold; }
         """)
         
         self.l_layout = QVBoxLayout(self.left_panel)
         
         # 1. New/Edit Form
         self.form_header = QLabel("ADD NEW CAMERA")
-        self.form_header.setStyleSheet("color: #00cc88; font-size: 14px;")
+        self.form_header.setStyleSheet("color: #003366; font-size: 14px;")
         self.l_layout.addWidget(self.form_header)
         
         self.btn_reset = QPushButton("Clear / New Camera")
@@ -100,11 +100,11 @@ class CamerasView(QWidget):
         
         # Right Side: Video Player Panel
         self.right_panel = QFrame()
-        self.right_panel.setStyleSheet("background-color: #0d0d0d; border-radius: 12px;")
+        self.right_panel.setStyleSheet("background-color: #ffffff; border: 1px solid #ddd; border-radius: 4px;")
         self.r_layout = QVBoxLayout(self.right_panel)
         
         self.p_header = QLabel("SELECT A CAMERA TO START MONITORING")
-        self.p_header.setStyleSheet("color: #00ffcc; font-size: 16px; font-weight: bold;")
+        self.p_header.setStyleSheet("color: #003366; font-size: 16px; font-weight: bold;")
         self.r_layout.addWidget(self.p_header)
         
         self.hint = QLabel("TIP: Select a camera to edit its details or draw a new ROI.")
@@ -134,7 +134,7 @@ class CamerasView(QWidget):
         self.input_name.clear()
         self.selected_path_label.setText("No file selected")
         self.form_header.setText("ADD NEW CAMERA")
-        self.form_header.setStyleSheet("color: #00cc88;")
+        self.form_header.setStyleSheet("color: #003366;")
         self.btn_main_action.setText("SAVE AS NEW CAMERA")
         self.btn_delete.setVisible(False)
         self.error_label.setText("")
@@ -190,7 +190,7 @@ class CamerasView(QWidget):
         self.selected_path_label.setText(os.path.basename(item.path))
         
         self.form_header.setText(f"EDITING: {item.camera_id}")
-        self.form_header.setStyleSheet("color: #ffaa00;")
+        self.form_header.setStyleSheet("color: #f7941d;")
         self.btn_main_action.setText("SAVE CHANGES")
         self.btn_delete.setVisible(True)
 

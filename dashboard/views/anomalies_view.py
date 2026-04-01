@@ -13,16 +13,16 @@ class AnomaliesView(QWidget):
         
         # Header Row
         h_row = QHBoxLayout()
-        self.header = QLabel("ANOMALY MONITORING")
-        self.header.setStyleSheet("color: #ff5555; font-size: 24px; font-weight: bold;")
+        self.header = QLabel("ANOMALY MONITORING & ANALYSIS")
+        self.header.setStyleSheet("color: #003366; font-size: 20px; font-weight: bold; border-bottom: 2px solid #0072bc; padding-bottom: 5px;")
         h_row.addWidget(self.header)
         
         # Filter dropdown
         self.filter = QComboBox()
         self.filter.addItems(["All Types", "Loitering", "Zone Violation", "Intrusion", "Running", "Fighting", "Fell Down"])
         self.filter.setStyleSheet("""
-            QComboBox { background-color: #333; color: #fff; padding: 10px; border-radius: 5px; min-width: 150px; }
-            QComboBox QAbstractItemView { background-color: #333; color: #fff; }
+            QComboBox { background-color: #fff; color: #333; padding: 10px; border-radius: 4px; border: 1px solid #ccc; min-width: 180px; }
+            QComboBox QAbstractItemView { background-color: #fff; color: #333; }
         """)
         h_row.addWidget(self.filter, alignment=Qt.AlignRight)
         self.layout.addLayout(h_row)
@@ -32,7 +32,7 @@ class AnomaliesView(QWidget):
         
         # Alert List Panel
         self.list_panel = QFrame()
-        self.list_panel.setStyleSheet("background-color: #1a1a1a; border-radius: 12px; padding: 10px;")
+        self.list_panel.setStyleSheet("background-color: #ffffff; border: 1px solid #ddd; border-radius: 4px; padding: 10px;")
         self.l_l = QVBoxLayout(self.list_panel)
         
         self.scroll = QScrollArea()
@@ -48,18 +48,18 @@ class AnomaliesView(QWidget):
         
         # Snapshot Panel
         self.snap_panel = QFrame()
-        self.snap_panel.setStyleSheet("background-color: #1a1a1a; border-radius: 12px; padding: 15px;")
+        self.snap_panel.setStyleSheet("background-color: #f7f9fa; border: 1px solid #ddd; border-top: 5px solid #0072bc; border-radius: 4px; padding: 15px;")
         self.s_l = QVBoxLayout(self.snap_panel)
         self.s_l.setAlignment(Qt.AlignCenter)
         
-        self.snap_title = QLabel("SNAPSHOT PREVIEW")
-        self.snap_title.setStyleSheet("color: #777; font-weight: bold; margin-bottom: 20px;")
+        self.snap_title = QLabel("INCIDENT SNAPSHOT PREVIEW")
+        self.snap_title.setStyleSheet("color: #003366; font-weight: bold; margin-bottom: 20px;")
         self.s_l.addWidget(self.snap_title)
         
-        self.snap_img = QLabel("Select an alert to view snapshot")
+        self.snap_img = QLabel("Select an analytical alert to view visual snapshot")
         self.snap_img.setAlignment(Qt.AlignCenter)
-        self.snap_img.setFixedSize(500, 350)
-        self.snap_img.setStyleSheet("background-color: #0d0d0d; border: 2px solid #333; border-radius: 10px; color: #555;")
+        self.snap_img.setFixedSize(600, 450)
+        self.snap_img.setStyleSheet("background-color: #fff; border: 1px solid #ccc; border-radius: 4px; color: #999;")
         self.s_l.addWidget(self.snap_img, stretch=1)
         
         self.splitter.setStretchFactor(0, 1)

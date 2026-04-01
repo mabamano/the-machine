@@ -17,8 +17,8 @@ class FindView(QWidget):
         self.layout.setSpacing(15)
         
         # Header
-        self.header = QLabel("PERSON SEARCH")
-        self.header.setStyleSheet("color: #0088ff; font-size: 24px; font-weight: bold;")
+        self.header = QLabel("PERSON SEARCH & IDENTIFICATION")
+        self.header.setStyleSheet("color: #003366; font-size: 20px; font-weight: bold; border-bottom: 2px solid #0072bc; padding-bottom: 5px;")
         self.layout.addWidget(self.header)
         
         # Main Area
@@ -28,35 +28,36 @@ class FindView(QWidget):
         # Left Panel: Search Query
         self.query_panel = QFrame()
         self.query_panel.setFixedWidth(350)
-        self.query_panel.setStyleSheet("background-color: #1a1a1a; border-radius: 12px; padding: 15px;")
+        self.query_panel.setStyleSheet("background-color: #f7f9fa; border: 1px solid #ddd; border-radius: 4px; padding: 15px;")
         self.q_layout = QVBoxLayout(self.query_panel)
         self.q_layout.setAlignment(Qt.AlignTop)
         
         self.q_title = QLabel("UPLOAD SEARCH IMAGE")
-        self.q_title.setStyleSheet("color: #aaa; font-weight: bold; margin-bottom: 5px;")
+        self.q_title.setStyleSheet("color: #003366; font-weight: bold; margin-bottom: 5px;")
         self.q_layout.addWidget(self.q_title)
         
         self.img_preview = QLabel("IMAGE PREVIEW")
         self.img_preview.setAlignment(Qt.AlignCenter)
         self.img_preview.setFixedSize(300, 300)
-        self.img_preview.setStyleSheet("background-color: #121212; border: 2px dashed #444; border-radius: 8px; color: #555;")
+        self.img_preview.setStyleSheet("background-color: #fff; border: 2px dashed #0072bc; border-radius: 4px; color: #999;")
         self.q_layout.addWidget(self.img_preview)
         
         self.btn_select = QPushButton("SELECT IMAGE")
-        self.btn_select.setStyleSheet("background-color: #333; color: #fff; padding: 10px; border-radius: 5px;")
+        self.btn_select.setStyleSheet("background-color: #0072bc; color: #fff; padding: 10px; border-radius: 4px; font-weight: bold;")
         self.btn_select.clicked.connect(self._on_select_image)
         self.q_layout.addWidget(self.btn_select)
         
-        self.btn_search = QPushButton("SEARCH ACROSS FEEDS")
-        self.btn_search.setStyleSheet("background-color: #0088ff; color: #fff; font-weight: bold; padding: 12px; border-radius: 5px; margin-top: 5px;")
+        self.btn_search = QPushButton("RUN SECURITY CROSS-CHECK")
+        self.btn_search.setStyleSheet("background-color: #f7941d; color: #fff; font-weight: bold; padding: 12px; border-radius: 4px; margin-top: 5px;")
         self.btn_search.clicked.connect(self._run_search)
         self.btn_search.setEnabled(False)
+        self.btn_search.setCursor(Qt.PointingHandCursor)
         self.q_layout.addWidget(self.btn_search)
         
         self.progress = QProgressBar()
         self.progress.setStyleSheet("""
-            QProgressBar { background-color: #222; border-radius: 5px; text-align: center; color: #fff;}
-            QProgressBar::chunk { background-color: #0088ff; border-radius: 5px; }
+            QProgressBar { background-color: #eee; border-radius: 4px; text-align: center; color: #333;}
+            QProgressBar::chunk { background-color: #0072bc; border-radius: 4px; }
         """)
         self.progress.setVisible(False)
         self.q_layout.addWidget(self.progress)
@@ -66,19 +67,20 @@ class FindView(QWidget):
         
         # Right Panel: Results
         self.res_panel = QFrame()
-        self.res_panel.setStyleSheet("background-color: #1a1a1a; border-radius: 12px; padding: 15px;")
+        self.res_panel.setStyleSheet("background-color: #ffffff; border: 1px solid #ddd; border-radius: 4px; padding: 15px;")
         self.r_layout = QVBoxLayout(self.res_panel)
         self.r_layout.setAlignment(Qt.AlignTop)
         
-        self.r_title = QLabel("SEARCH RESULTS")
-        self.r_title.setStyleSheet("color: #aaa; font-weight: bold; margin-bottom: 5px;")
+        self.r_title = QLabel("IDENTIFICATION RESULTS")
+        self.r_title.setStyleSheet("color: #003366; font-weight: bold; margin-bottom: 5px;")
         self.r_layout.addWidget(self.r_title)
         
         # Mock results list
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
-        self.scroll.setStyleSheet("background: transparent; border: none;")
+        self.scroll.setStyleSheet("background: #fdfdfd; border: 1px solid #eee; border-radius: 4px;")
         self.scroll_content = QWidget()
+        self.scroll_content.setStyleSheet("background-color: #fdfdfd;")
         self.grid_layout = QGridLayout(self.scroll_content)
         self.grid_layout.setAlignment(Qt.AlignTop)
         self.scroll.setWidget(self.scroll_content)
@@ -126,22 +128,23 @@ class FindView(QWidget):
 
         # Create localized result item for match
         res_item = QFrame()
-        res_item.setFixedSize(300, 150)
-        res_item.setStyleSheet("background-color: #002244; border: 2px solid #0088ff; border-radius: 12px;")
+        res_item.setFixedSize(320, 160)
+        res_item.setStyleSheet("background-color: #fff; border-left: 5px solid #0072bc; border: 1px solid #ddd; border-radius: 4px;")
         
         l = QVBoxLayout(res_item)
         l.setContentsMargins(15, 15, 15, 15)
         
-        match_title = QLabel("MATCH DETECTED: ACTIVE DATABASE")
-        match_title.setStyleSheet("color: #00ffff; font-weight: bold; font-size: 14px;")
+        match_title = QLabel("VERIFIED MATCH: SYSTEM DATABASE")
+        match_title.setStyleSheet("color: #003366; font-weight: bold; font-size: 13px; border-bottom: 1px solid #eee; padding-bottom: 5px;")
         l.addWidget(match_title)
         
-        name_info = QLabel(f"<span style='color: #fff; font-size: 20px;'>{result['name']}</span>")
-        conf_info = QLabel(f"<span style='color: #00ffcc;'>Confidence: {result['confidence']*100:.1f}%</span>")
-        source_info = QLabel(f"<span style='color: #888;'>Source: Active Surveillance Feed</span>")
+        name_info = QLabel(f"<span style='color: #0072bc; font-size: 18px; font-weight: bold;'>{result['name']}</span>")
+        conf_info = QLabel(f"<span style='color: #444; font-weight: bold;'>Confidence: <span style='color: #008000;'>{result['confidence']*100:.1f}%</span></span>")
+        source_info = QLabel(f"<span style='color: #666; font-size: 11px;'>Source: Active Surveillance Network Feed</span>")
         
         l.addWidget(name_info)
         l.addWidget(conf_info)
+        l.addStretch()
         l.addWidget(source_info)
         
         self.grid_layout.addWidget(res_item, 0, 0, 1, 2)

@@ -22,5 +22,11 @@
         "video_path": "C:/Users/mabam/OneDrive/Desktop/Face_Detection-master/the-machine/cams/bala.mp4",
         "camera_id": "cam_004_1590",
         "status": "active"
+    },
+    {
+        "name": "test",
+        "video_path": "C:/Users/ASUS/Downloads/Interview Simulation - AICPAstudent (360p, h264).mp4",
+        "camera_id": "cam_005_97e4",
+        "status": "active"
     }
 ]

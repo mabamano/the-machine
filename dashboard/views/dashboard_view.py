@@ -1,5 +1,7 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QFrame, QScrollArea, QSizePolicy
-from PySide6.QtCore import Qt, Signal, Slot
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, 
+                             QFrame, QScrollArea, QSizePolicy)
+from PySide6.QtGui import QPixmap, QFont
+from PySide6.QtCore import Qt, Signal, Slot, QSize
 from ..widgets.video_player import VideoPlayer, StreamContainer
 from ..widgets.alert_card import AlertCard
 
@@ -7,71 +9,137 @@ class DashboardView(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.layout = QVBoxLayout(self)
-        self.layout.setContentsMargins(15, 15, 15, 15)
-        self.layout.setSpacing(20)
+        self.layout.setContentsMargins(0, 0, 0, 0)
+        self.layout.setSpacing(0)
         
-        # 1. Stats Row
-        self.stats_row = QHBoxLayout()
-        self.stats_row.setSpacing(15)
+        self.setStyleSheet("background-color: #ffffff; color: #333;")
         
-        self.cameras_box = self._create_stat_box("Active Cameras", "0", "#00ffcc")
-        self.alerts_box = self._create_stat_box("Alerts Today", "0", "#ff5555")
-        self.people_box = self._create_stat_box("People Detected", "0", "#0088ff")
+        # 1. HERO SECTION (Dynamic Widget)
+        self.hero_widget = QFrame()
+        self.hero_widget.setFixedHeight(280)
+        self.hero_widget.setObjectName("HeroWidget")
+        self.hero_widget.setStyleSheet("""
+            QFrame#HeroWidget {
+                background-color: #003366;
+                border-bottom: 5px solid #0072bc;
+            }
+        """)
         
-        self.stats_row.addWidget(self.cameras_box)
-        self.stats_row.addWidget(self.alerts_box)
-        self.stats_row.addWidget(self.people_box)
-        self.layout.addLayout(self.stats_row)
+        hero_layout = QVBoxLayout(self.hero_widget)
+        hero_layout.setContentsMargins(60, 0, 60, 0)
         
-        # 2. Main Content (Video + Recent Alerts)
-        self.content_row = QHBoxLayout()
-        self.content_row.setSpacing(20)
+        # Background Pattern / Image (Layered)
+        self.hero_bg = QLabel(self.hero_widget)
+        self.hero_bg.setPixmap(QPixmap("dashboard/assets/hero_banner.png").scaledToWidth(1600, Qt.SmoothTransformation))
+        self.hero_bg.setFixedSize(2000, 280)
+        self.hero_bg.move(0, 0)
+        self.hero_bg.setStyleSheet("opacity: 0.3;") # Dimmed for text readability
+        self.hero_bg.lower()
         
-        # Video Container
-        self.live_preview = StreamContainer("SIMULATED SYSTEM OVERVIEW")
-        self.content_row.addWidget(self.live_preview, stretch=2)
+        # mission Title Overlay
+        self.hero_title = QLabel("MISSION OBJECTIVE: PREVENTIVE DIGITAL SURVEILLANCE")
+        self.hero_title.setStyleSheet("color: #ffffff; font-size: 28px; font-weight: bold; background: transparent;")
         
-        # Alerts Sidebar (Recent)
-        self.alerts_sidebar = QVBoxLayout()
-        self.alerts_title = QLabel("RECENT ALERTS")
-        self.alerts_title.setStyleSheet("color: #ff5555; font-weight: bold; margin-bottom: 5px;")
+        self.hero_motto = QLabel("Secure Tomorrow, Today | AI-Driven Public Safety Infrastructure")
+        self.hero_motto.setStyleSheet("color: #00ccff; font-size: 14px; font-weight: 500; background: transparent;")
+        
+        hero_layout.addStretch()
+        hero_layout.addWidget(self.hero_title)
+        hero_layout.addWidget(self.hero_motto)
+        hero_layout.addSpacing(40)
+        
+        # Status Badge (Top Right of Hero)
+        self.status_badge = QLabel("SYSTEM STATUS: OPERATIONAL", self.hero_widget)
+        self.status_badge.setAlignment(Qt.AlignCenter)
+        self.status_badge.setFixedSize(220, 35)
+        self.status_badge.setStyleSheet("""
+            background-color: #008000; 
+            color: white; 
+            font-weight: bold; 
+            border-radius: 17px; 
+            border: 2px solid #00ff00;
+        """)
+        self.status_badge.move(1100, 30)
+        
+        self.layout.addWidget(self.hero_widget)
+        
+        # 2. MAIN CONTENT AREA (3 Columns)
+        content_wrapper = QWidget()
+        content_layout = QHBoxLayout(content_wrapper)
+        content_layout.setContentsMargins(40, 30, 40, 30)
+        content_layout.setSpacing(30)
+        
+        # COLUMN 1: LIVE FEED HIGHLIGHTS
+        col1 = QVBoxLayout()
+        c1_title = QLabel("LIVE FEED HIGHLIGHTS")
+        c1_title.setStyleSheet("font-weight: bold; color: #0072bc; border-bottom: 2px solid #0072bc; padding-bottom: 5px;")
+        col1.addWidget(c1_title)
+        
+        self.live_preview = StreamContainer("CENTRAL FEED")
+        self.live_preview.setFixedHeight(350)
+        col1.addWidget(self.live_preview)
+        col1.addStretch()
+        
+        # COLUMN 2: SYSTEM INSIGHTS
+        col2 = QVBoxLayout()
+        c2_title = QLabel("SYSTEM INSIGHTS")
+        c2_title.setStyleSheet("font-weight: bold; color: #0072bc; border-bottom: 2px solid #0072bc; padding-bottom: 5px;")
+        col2.addWidget(c2_title)
+        
+        self.stat_list_container = QFrame()
+        self.stat_list_container.setStyleSheet("background-color: #f7f9fa; border: 1px solid #eee; border-radius: 4px;")
+        sl_layout = QVBoxLayout(self.stat_list_container)
+        
+        self.cameras_box = self._create_stat_item("Active Cameras", "0", "#0072bc")
+        self.alerts_box = self._create_stat_item("Security Alerts", "0", "#ff5555")
+        self.people_box = self._create_stat_item("People Detected", "0", "#2196f3")
+        
+        sl_layout.addWidget(self.cameras_box)
+        sl_layout.addWidget(self.alerts_box)
+        sl_layout.addWidget(self.people_box)
+        sl_layout.addStretch()
+        
+        col2.addWidget(self.stat_list_container)
+        col2.addStretch()
+        
+        # COLUMN 3: RECENT SECURITY INCIDENTS
+        col3 = QVBoxLayout()
+        c3_title = QLabel("RECENT INCIDENTS")
+        c3_title.setStyleSheet("font-weight: bold; color: #0072bc; border-bottom: 2px solid #0072bc; padding-bottom: 5px;")
+        col3.addWidget(c3_title)
         
         self.scroll_area = QScrollArea()
         self.scroll_area.setWidgetResizable(True)
-        self.scroll_area.setStyleSheet("background: transparent; border: none;")
+        self.scroll_area.setStyleSheet("background: #fff; border: 1px solid #eee; border-radius: 4px;")
         self.scroll_content = QWidget()
+        self.scroll_content.setStyleSheet("background-color: #ffffff;")
         self.scroll_layout = QVBoxLayout(self.scroll_content)
         self.scroll_layout.setAlignment(Qt.AlignTop)
         self.scroll_area.setWidget(self.scroll_content)
         
-        self.alerts_sidebar.addWidget(self.alerts_title)
-        self.alerts_sidebar.addWidget(self.scroll_area)
+        col3.addWidget(self.scroll_area)
         
-        self.content_row.addLayout(self.alerts_sidebar, stretch=1)
-        self.layout.addLayout(self.content_row, stretch=1)
+        content_layout.addLayout(col1, stretch=1)
+        content_layout.addLayout(col2, stretch=1)
+        content_layout.addLayout(col3, stretch=1)
+        
+        self.layout.addWidget(content_wrapper)
 
-    def _create_stat_box(self, label, value, color):
-        box = QFrame()
-        box.setStyleSheet(f"""
-            QFrame {{
-                background-color: #1a1a1a;
-                border-radius: 12px;
-                padding: 15px;
-                border-bottom: 3px solid {color};
-            }}
-        """)
-        layout = QVBoxLayout(box)
-        layout.setAlignment(Qt.AlignCenter)
-        
-        v_label = QLabel(value)
-        v_label.setStyleSheet(f"font-size: 28px; font-weight: bold; color: {color};")
+    def _create_stat_item(self, label, value, color):
+        item = QFrame()
+        item.setStyleSheet(f"border-bottom: 1px solid #eee; padding: 10px;")
+        layout = QHBoxLayout(item)
         
         l_label = QLabel(label)
-        l_label.setStyleSheet("font-size: 14px; color: #777;")
+        l_label.setStyleSheet("font-size: 14px; color: #666;")
         
-        layout.addWidget(v_label, alignment=Qt.AlignCenter)
-        layout.addWidget(l_label, alignment=Qt.AlignCenter)
-        return box
+        v_label = QLabel(value)
+        v_label.setStyleSheet(f"font-size: 20px; font-weight: bold; color: {color};")
+        
+        layout.addWidget(l_label)
+        layout.addStretch()
+        layout.addWidget(v_label)
+        return item
 
     def add_alert(self, alert_type, message, severity="High"):
         card = AlertCard(alert_type, message, severity=severity)

@@ -12,21 +12,26 @@ class AlertCard(QFrame):
         self.snapshot_frame = snapshot
         
         # Style based on severity
-        border_color = "#ff5555" if severity == "High" else "#ffaa00" if severity == "Medium" else "#00ff00"
+        border_color = "#d9534f" if severity == "High" else "#f7941d" if severity == "Medium" else "#5cb85c"
+        bg_color = "#ffffff"
+        hover_color = "#f7f9fa"
+        
         self.setStyleSheet(f"""
             QFrame {{
-                background-color: #1a1a1a;
+                background-color: {bg_color};
+                border: 1px solid #ddd;
                 border-left: 5px solid {border_color};
-                border-radius: 8px;
+                border-radius: 4px;
                 padding: 10px;
                 margin-bottom: 5px;
             }}
             QFrame:hover {{
-                background-color: #252525;
+                background-color: {hover_color};
+                border: 1px solid #0072bc;
             }}
-            QLabel {{ border: none; background: transparent; color: #e0e0e0; }}
-            #Type {{ font-weight: bold; color: {border_color}; font-size: 14px; }}
-            #Time {{ color: #777; font-size: 11px; }}
+            QLabel {{ border: none; background: transparent; color: #333; }}
+            #Type {{ font-weight: bold; color: {border_color}; font-size: 13px; }}
+            #Time {{ color: #999; font-size: 11px; }}
         """)
         
         self.setCursor(Qt.PointingHandCursor)
